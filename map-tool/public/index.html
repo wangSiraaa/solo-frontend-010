@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>档案馆旧地图量测与借阅摘录台</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>旧地图量测台</h1>
+  <div class="toolbar" id="toolbar">
+    <label class="era-toggle"><input type="checkbox" id="era-old" checked> 1936 旧档</label>
+    <label class="era-toggle"><input type="checkbox" id="era-new"> 1952 新测</label>
+    <button type="button" id="btn-measure">进入量测</button>
+    <button type="button" id="btn-locate">定位地标</button>
+    <button type="button" id="btn-confirm-layer" aria-pressed="false">确认标线层</button>
+    <button type="button" id="btn-excerpt">开摘录单</button>
+  </div>
+</header>
+<main class="workspace">
+  <section class="map-pane">
+    <canvas id="map" aria-label="地图量测画布"></canvas>
+    <div class="hud" id="hud">浏览模式 · 高精图层仅在进入量测后读取</div>
+  </section>
+  <aside class="side-pane">
+    <section class="panel">
+      <h2>地块与标记</h2>
+      <div id="selection-info" class="muted">在图上圈选（点击）地块</div>
+      <ul id="marker-list" class="marker-list"></ul>
+      <div class="row">
+        <button type="button" id="btn-remark" disabled>馆员改标（草稿）</button>
+        <button type="button" id="btn-confirm-mark" disabled>确认新标线</button>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>借阅摘录</h2>
+      <ul id="excerpt-list" class="excerpt-list"></ul>
+      <div id="excerpt-detail" class="excerpt-detail muted">尚未打开摘录</div>
+    </section>
+    <section class="panel">
+      <h2>图像读入成本</h2>
+      <div id="image-cost" class="cost">本次会话图像传输 0 字节 / 资源 0 字节</div>
+    </section>
+  </aside>
+</main>
+<dialog id="excerpt-dialog">
+  <form method="dialog" id="excerpt-form">
+    <h3>开具借阅摘录</h3>
+    <p class="muted">仅含已确认地块；未独立确认的邻地草稿不会跟入。</p>
+    <div id="excerpt-options"></div>
+    <label>读者 <input id="reader-name" value="读者甲"></label>
+    <menu>
+      <button value="cancel">取消</button>
+      <button id="excerpt-submit" value="confirm">开单</button>
+    </menu>
+    <div id="excerpt-error" class="error"></div>
+  </form>
+</dialog>
+<script src="/calib.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

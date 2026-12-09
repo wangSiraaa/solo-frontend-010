@@ -1,0 +1,20 @@
+{
+  "name": "archive-map-measure",
+  "version": "1.0.0",
+  "description": "档案馆本地旧地图量测与借阅摘录工具（零运行时依赖服务端 + 原生前端）",
+  "main": "src/server.js",
+  "scripts": {
+    "generate": "node src/generate-data.js",
+    "sync-calib": "node -e \"require('fs').copyFileSync('src/calib.js','public/calib.js')\"",
+    "start": "node src/server.js",
+    "test:unit": "node test/unit.js",
+    "test": "node test/unit.js && node test/acceptance.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "puppeteer-core": "^23.9.0"
+  }
+}
